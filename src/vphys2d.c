@@ -36,10 +36,10 @@ static void init(void)
 	// Object *obj = object_create_rect((Vector2){WIDTH / 2.0f, HEIGHT / 2.0f}, (Vector2){5 * METER, 5 * METER}, (Vector2){0}, (Vector2){0}, 0.0f, 5.0f, false, true, v->objects);
 	// list_add(v->objects, obj);
 
-	v->field = homefield_create((Vector2){WIDTH / 2.0f, HEIGHT / 2.0f}, 10 * METER, 13 * METER, 0.0f, 200.0f, v->objects);
+	// v->field = homefield_create((Vector2){WIDTH / 2.0f, HEIGHT / 2.0f}, 10 * METER, 13 * METER, 0.0f, 200.0f, v->objects);
 
-	for (int i = 0; i < 50; ++i) {
-		Object *o = object_create_circle((Vector2){GetRandomValue(100, (WIDTH * 10) - 100) / 10.0f, GetRandomValue(100, (HEIGHT * 10) - 100) / 10.0f}, 10.0f, (Vector2){0}, (Vector2){10.0f * GetRandomValue(-1 * METER, 1 * METER), 0.0f}, 0.01f, false, true, v->objects);
+	for (int i = 0; i < 200; ++i) {
+		Object *o = object_create_circle((Vector2){GetRandomValue(100, (WIDTH * 10) - 100) / 2.5f, GetRandomValue(100, (HEIGHT * 10) - 100) / 2.5f}, 10.0f, (Vector2){0}, (Vector2){2.5f * GetRandomValue(-1 * METER, 1 * METER), 0.0f}, 0.01f, true, true, v->objects);
 		o->charge = GetRandomValue(-100, 100) / 100.0f;
 		list_add(v->objects, o);
 	}

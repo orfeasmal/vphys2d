@@ -71,9 +71,9 @@ void object_tick(Object *o)
 			continue;
 
 		if (CheckCollisionCircles(o->pos, o->entity->c.radius, o2->pos, o2->entity->c.radius)) {
-			if (math_vec2_length(o->vel) == 0)
+			if (o->vel.x == 0)
 				o->vel = math_vec2_add(o->vel, (Vector2){0.000001f, 0.000001f});
-			if (math_vec2_length(o2->vel) == 0)
+			if (o2->vel.x == 0)
 				o2->vel = math_vec2_add(o2->vel, (Vector2){0.000001f, 0.000001f});
 
 			const Vector2 v1 = o->vel;
@@ -141,7 +141,7 @@ void object_tick(Object *o)
 	if (o->entity->type == ENTITY_CIRCLE) {
 		o->entity->c.center = o->pos;
 
-		if (o->pos.y + o->entity->c.radius >= HEIGHT) {
+		if (o->pos.y + o->entity->c.radius > HEIGHT) {
 			o->pos.y = HEIGHT - o->entity->c.radius;
 			o->vel.y *= -1;
 		}
@@ -150,7 +150,7 @@ void object_tick(Object *o)
 			o->vel.y *= -1;
 		}
 
-		if (o->pos.x + o->entity->c.radius >= WIDTH) {
+		if (o->pos.x + o->entity->c.radius > WIDTH) {
 			o->pos.x = WIDTH - o->entity->c.radius;
 			o->vel.x *= -1;
 		}
@@ -163,7 +163,7 @@ void object_tick(Object *o)
 		o->entity->r.x = o->pos.x;
 		o->entity->r.y = o->pos.y;
 
-		if (o->pos.y + o->entity->r.height / 2.0f >= HEIGHT) {
+		if (o->pos.y + o->entity->r.height / 2.0f > HEIGHT) {
 			o->pos.y = HEIGHT - o->entity->r.height / 2.0f;
 			o->vel.y *= -1;
 		}
@@ -172,7 +172,7 @@ void object_tick(Object *o)
 			o->vel.y *= -1;
 		}
 
-		if (o->pos.x + o->entity->r.width / 2.0f >= WIDTH) {
+		if (o->pos.x + o->entity->r.width / 2.0f > WIDTH) {
 			o->pos.x = WIDTH - o->entity->r.width / 2.0f;
 			o->vel.x *= -1;
 		}
